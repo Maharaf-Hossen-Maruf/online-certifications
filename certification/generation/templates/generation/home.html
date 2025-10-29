@@ -1,0 +1,71 @@
+{% extends "base.html" %} 
+
+{% block content %}
+
+ <!-- Hero Section with Search Form -->
+    <section class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-20 text-center">
+      <div class="max-w-xl mx-auto">
+        <h1 class="text-4xl font-bold mb-4">
+          Validate Your Certificate Instantly
+        </h1>
+        <p class="mb-6">
+          Enter your 10-digit Certificate ID to check if it's valid.
+        </p>
+        <form
+          {% comment %} action="{% url 'validate_certificate' %}" {% endcomment %}
+          method="GET"
+          class="flex items-center justify-center gap-2"
+        >
+          <input
+            type="text"
+            name="student_id"
+            pattern="\d{10}"
+            required
+            placeholder="Enter 10-digit Certificate ID"
+            class="w-full max-w-md px-4 py-3 text-black rounded-lg shadow border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400"
+          />
+          <button
+            type="submit"
+            class="bg-white text-blue-600 font-bold px-5 py-3 rounded-lg hover:bg-gray-100 shadow"
+          >
+            Validate
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-16 bg-white">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">
+          Why Choose CertiCheck?
+        </h2>
+        <div class="grid md:grid-cols-3 gap-10">
+          <div class="bg-gray-50 p-6 rounded-xl shadow hover:shadow-md">
+            <h3 class="font-semibold text-lg text-blue-600 mb-2">
+              Instant Verification
+            </h3>
+            <p>Check certificate validity in seconds using a secure system.</p>
+          </div>
+          <div class="bg-gray-50 p-6 rounded-xl shadow hover:shadow-md">
+            <h3 class="font-semibold text-lg text-blue-600 mb-2">
+              Unique ID & QR Code
+            </h3>
+            <p>
+              Each certificate has a 10-digit ID and scannable QR code for
+              secure validation.
+            </p>
+          </div>
+          <div class="bg-gray-50 p-6 rounded-xl shadow hover:shadow-md">
+            <h3 class="font-semibold text-lg text-blue-600 mb-2">
+              Admin Panel
+            </h3>
+            <p>
+              Easy-to-use dashboard to create and manage certificates
+              effortlessly.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+{% endblock content %}

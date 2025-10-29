@@ -1,0 +1,49 @@
+{% extends "base.html" %} 
+{% load static %}
+
+{% block content %}
+
+
+
+
+  <!-- Certificate Info -->
+  <div class="max-w-4xl mx-auto px-4 py-16 text-center">
+    <h1 class="text-3xl font-bold text-green-600 mb-6">🎉 Certificate Found!</h1>
+    <p class="mb-4 text-gray-600">Here is your verified certificate.</p>
+
+    <!-- Certificate PDF  Preview -->
+    {% comment %} <div class="border rounded-lg shadow-md overflow-hidden mt-6">
+      <img src="{{ certificate.image_url }}" alt="Certificate Preview" class="w-full">
+    </div> {% endcomment %}
+
+    <iframe src="{% static '2629251299_4883784970.pdf' %}" type="application/pdf" class="w-full h-[600px]" frameborder="0">
+    Your browser does not support PDFs. <a href="{{ certificate.pdf_url }}">Download PDF</a>
+  </iframe>
+
+    <!-- Info Table -->
+    <div class="mt-8 text-left bg-white p-6 rounded shadow">
+      <h2 class="text-xl font-semibold mb-4">Certificate Details</h2>
+      <ul class="space-y-2 text-gray-700">
+        <li><strong>Name:</strong> {{ certificate.name }} Maharaf Hossem</li>
+        <li><strong>ID:</strong> {{ certificate.student_id }} 349409284</li>
+        <li><strong>Issued On:</strong> {{ certificate.issued_date }}</li>
+        <li><strong>Course:</strong> {{ certificate.course_name }}</li>
+      </ul>
+    </div>
+
+    <!-- Download Button -->
+    <a href="" class="mt-6 inline-block bg-blue-600 text-white px-6 py-3 rounded-lg shadow hover:bg-blue-700">
+    {% comment %} <a href="{% url 'download_certificate' certificate.student_id %}" class="mt-6 inline-block bg-blue-600 text-white px-6 py-3 rounded-lg shadow hover:bg-blue-700"> {% endcomment %}
+      Download PDF
+    </a>
+  </div>
+
+  <!-- Footer -->
+  <footer class="text-center py-8 text-sm text-gray-400">
+    &copy; 2025 CertiCheck. All rights reserved.
+  </footer>
+
+
+
+
+{% endblock content %}
